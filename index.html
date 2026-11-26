@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Tools Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-effect bg-one"></div>
+    <div class="bg-effect bg-two"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            All Tools Manager
+        </div>
+
+        <div class="nav-text">
+            Your Personal Digital Workspace
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="badge">
+                ✨ YOUR PERSONAL TOOL COLLECTION
+            </div>
+
+            <h1>
+                All Your Tools.<br>
+                <span>One Powerful Place.</span>
+            </h1>
+
+            <p>
+                Organize your favourite websites, AI tools,
+                development resources and useful links
+                in one beautiful workspace.
+            </p>
+
+            <button class="add-main-btn" onclick="openForm()">
+                <span>＋</span> Add New Link
+            </button>
+
+        </section>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="dashboard-top">
+
+                <div>
+                    <h2>My Collections</h2>
+                    <p class="subtitle">
+                        Manage all your favourite websites.
+                    </p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tools and websites..."
+                        oninput="displayLinks()"
+                    >
+                </div>
+
+            </div>
+
+            <!-- Category Filters -->
+            <div class="filters" id="filters">
+
+                <button class="filter active" data-category="All">
+                    All Links
+                </button>
+
+                <button class="filter" data-category="AI Tools">
+                    AI Tools
+                </button>
+
+                <button class="filter" data-category="Development">
+                    Development
+                </button>
+
+                <button class="filter" data-category="Education">
+                    Education
+                </button>
+
+                <button class="filter" data-category="Productivity">
+                    Productivity
+                </button>
+
+                <button class="filter" data-category="Other">
+                    Other
+                </button>
+
+            </div>
+
+            <!-- Link Count -->
+            <div class="results-info">
+                <span id="linkCount">0 Links</span>
+                <span>YOUR SAVED WEBSITES</span>
+            </div>
+
+            <!-- Links Display -->
+            <div class="link-grid" id="linkContainer"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Add/Edit Link Popup -->
+    <div class="modal" id="linkModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="formTitle">Add New Link</h2>
+                    <p>Enter your website details below.</p>
+                </div>
+
+                <button class="close-btn" onclick="closeForm()">
+                    ×
+                </button>
+
+            </div>
+
+            <label>Website Name</label>
+
+            <input
+                type="text"
+                id="websiteName"
+                placeholder="Example: ChatGPT"
+            >
+
+            <label>Website URL</label>
+
+            <input
+                type="url"
+                id="websiteURL"
+                placeholder="https://example.com"
+            >
+
+            <label>Choose Category</label>
+
+            <select id="websiteCategory">
+
+                <option value="AI Tools">AI Tools</option>
+                <option value="Development">Development</option>
+                <option value="Education">Education</option>
+                <option value="Productivity">Productivity</option>
+                <option value="Other">Other</option>
+
+            </select>
+
+            <div class="modal-buttons">
+
+                <button class="save-btn" onclick="saveLink()">
+                    Save Link
+                </button>
+
+                <button class="cancel-btn" onclick="closeForm()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 All Tools Manager</p>
+        <p>Organize Your Digital World ✦</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

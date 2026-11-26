@@ -1,0 +1,552 @@
+/* ==============================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080c17;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   BACKGROUND EFFECTS
+================================= */
+
+.bg-effect {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.17;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.bg-one {
+    background: #784cff;
+    top: -150px;
+    left: -150px;
+}
+
+.bg-two {
+    background: #007bff;
+    bottom: -150px;
+    right: -150px;
+}
+
+/* ==============================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(10,15,29,0.65);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.logo-icon {
+    color: #a78bfa;
+    margin-right: 8px;
+}
+
+.nav-text {
+    color: #8f9bb3;
+    font-size: 13px;
+}
+
+/* ==============================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 75px;
+}
+
+.badge {
+    display: inline-block;
+    color: #bba7ff;
+    background: rgba(130,90,255,0.12);
+    border: 1px solid rgba(160,130,255,0.25);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 570px;
+    margin: 23px auto;
+    color: #929db3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.add-main-btn {
+    margin-top: 15px;
+    padding: 15px 27px;
+    background: linear-gradient(100deg, #8055ef, #536dff);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 30px rgba(112,80,255,0.2);
+}
+
+.add-main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(112,80,255,0.4);
+}
+
+.add-main-btn span {
+    font-size: 19px;
+    margin-right: 5px;
+}
+
+/* ==============================
+   DASHBOARD
+================================= */
+
+.dashboard {
+    padding: 32px;
+    border-radius: 18px;
+    background: rgba(19,26,43,0.82);
+    border: 1px solid rgba(255,255,255,0.09);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dashboard-top h2 {
+    font-size: 24px;
+}
+
+.subtitle {
+    color: #8793aa;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* ==============================
+   SEARCH BOX
+================================= */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0c1425;
+    border: 1px solid #293650;
+    border-radius: 9px;
+    padding: 0 15px;
+    width: 310px;
+}
+
+.search-box span {
+    color: #9b83ff;
+    font-size: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px 0;
+    font-size: 13px;
+}
+
+/* ==============================
+   CATEGORY FILTERS
+================================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.filter {
+    padding: 10px 17px;
+    border: 1px solid #2c3952;
+    border-radius: 25px;
+    background: #182238;
+    color: #aab5ca;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.filter:hover,
+.filter.active {
+    background: #7954ed;
+    color: white;
+    border-color: #7954ed;
+}
+
+/* ==============================
+   RESULTS INFORMATION
+================================= */
+
+.results-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8895ac;
+    font-size: 11px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+#linkCount {
+    color: #c2b1ff;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+/* ==============================
+   LINK CARDS
+================================= */
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.link-card {
+    background: linear-gradient(145deg, #172239, #111a2c);
+    border: 1px solid #2a3853;
+    padding: 23px;
+    border-radius: 13px;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.link-card:hover {
+    transform: translateY(-5px);
+    border-color: #8867ff;
+    box-shadow: 0 10px 30px rgba(104,78,255,0.12);
+}
+
+.link-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.link-card a {
+    color: #77b9ff;
+    font-size: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.link-card a:hover {
+    text-decoration: underline;
+}
+
+.category {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 11px;
+    background: rgba(137,105,255,0.13);
+    color: #bba5ff;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* ==============================
+   CARD BUTTONS
+================================= */
+
+.card-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.card-actions button {
+    border: none;
+    padding: 8px 14px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.edit-button {
+    background: #3e5b99;
+}
+
+.delete-button {
+    background: #a43f55;
+}
+
+.card-actions button:hover {
+    opacity: 0.75;
+}
+
+/* ==============================
+   EMPTY MESSAGE
+================================= */
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #8995ac;
+    padding: 55px 15px;
+    border: 1px dashed #34415b;
+    border-radius: 12px;
+}
+
+/* ==============================
+   ADD/EDIT MODAL
+================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 440px;
+    background: #151f34;
+    border: 1px solid #384762;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 23px;
+}
+
+.modal-header p {
+    color: #8995ac;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: #aab4c8;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #b5c0d4;
+}
+
+.modal-content input,
+.modal-content select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 19px;
+    background: #0b1425;
+    color: white;
+    border: 1px solid #35435e;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    border-color: #9977ff;
+}
+
+.modal-content select option {
+    background: #151f34;
+}
+
+/* ==============================
+   MODAL BUTTONS
+================================= */
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.save-btn {
+    background: linear-gradient(100deg, #8055ef, #536dff);
+}
+
+.cancel-btn {
+    background: #35435a;
+}
+
+.modal-buttons button:hover {
+    opacity: 0.8;
+}
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #77849b;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .link-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-text {
+        display: none;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .hero {
+        padding: 40px 5px 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .dashboard {
+        padding: 19px;
+    }
+
+    .dashboard-top {
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .link-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter {
+        padding: 9px 12px;
+    }
+
+    .results-info {
+        font-size: 9px;
+    }
+
+}
