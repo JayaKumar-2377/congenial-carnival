@@ -1,59 +1,184 @@
 // ======================================
 // ALL TOOLS MANAGER
-// Link management using JavaScript
+// FIREBASE REAL-TIME DATABASE
 // ======================================
 
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-// Load saved websites from Local Storage
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    onSnapshot,
+    getDocs,
+    writeBatch
+} from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-let websites = JSON.parse(
-    localStorage.getItem("allToolsWebsites")
-) || [];
 
-let editingIndex = null;
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
+
+const firebaseConfig = {
+
+    apiKey: "PASTE_YOUR_API_KEY",
+
+    authDomain: "all-tools-manager.firebaseapp.com",
+
+    projectId: "all-tools-manager",
+
+    storageBucket: "all-tools-manager.firebasestorage.app",
+
+    messagingSenderId: "222589915798",
+
+    appId: "1:222589915798:web:dd4822b08f565fa4c6a8b7"
+
+};
+
+
+// Initialize Firebase
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+const websitesCollection = collection(db, "websites");
+
+
+// ======================================
+// GLOBAL VARIABLES
+// ======================================
+
+let websites = [];
+
+let editingId = null;
 
 let selectedCategory = "All";
 
 
 // ======================================
-// SAVE DATA
+// REAL-TIME DATABASE LISTENER
 // ======================================
 
-function saveToStorage() {
+onSnapshot(websitesCollection, (snapshot) => {
 
-    localStorage.setItem(
-        "allToolsWebsites",
-        JSON.stringify(websites)
-    );
+    websites = snapshot.docs.map(document => ({
+
+        id: document.id,
+
+        ...document.data()
+
+    }));
+
+    displayLinks();
+
+}, (error) => {
+
+    console.error("Firebase error:", error);
+
+    alert("Unable to load shared links. Check Firebase settings and database rules.");
+
+});
+
+
+// ======================================
+// MIGRATE EXISTING LOCAL LINKS
+// ======================================
+
+async function migrateOldLinks() {
+
+    try {
+
+        const alreadyMigrated = localStorage.getItem(
+            "allToolsFirebaseMigrationDone"
+        );
+
+        if (alreadyMigrated) return;
+
+        const existingLinks = JSON.parse(
+            localStorage.getItem("allToolsWebsites")
+        ) || [];
+
+        const cloudData = await getDocs(websitesCollection);
+
+        if (cloudData.empty && existingLinks.length > 0) {
+
+            const batch = writeBatch(db);
+
+            existingLinks.forEach(website => {
+
+                const newDocument = doc(websitesCollection);
+
+                batch.set(newDocument, {
+
+                    name: website.name,
+
+                    url: website.url,
+
+                    category: website.category,
+
+                    createdAt: Date.now()
+
+                });
+
+            });
+
+            await batch.commit();
+
+        }
+
+        localStorage.setItem(
+            "allToolsFirebaseMigrationDone",
+            "true"
+        );
+
+        console.log("Old links migration completed.");
+
+    } catch (error) {
+
+        console.error("Migration error:", error);
+
+    }
 
 }
+
+migrateOldLinks();
 
 
 // ======================================
 // OPEN ADD / EDIT FORM
 // ======================================
 
-function openForm(index = null) {
+window.openForm = function(id = null) {
 
-    editingIndex = index;
+    editingId = id;
 
     const modal = document.getElementById("linkModal");
 
     modal.style.display = "flex";
 
-    if (index !== null) {
+    if (id !== null) {
+
+        const website = websites.find(item => item.id === id);
+
+        if (!website) return;
 
         document.getElementById("formTitle").textContent =
             "Edit Link";
 
         document.getElementById("websiteName").value =
-            websites[index].name;
+            website.name;
 
         document.getElementById("websiteURL").value =
-            websites[index].url;
+            website.url;
 
         document.getElementById("websiteCategory").value =
-            websites[index].category;
+            website.category;
 
     } else {
 
@@ -69,26 +194,26 @@ function openForm(index = null) {
 
     }
 
-}
+};
 
 
 // ======================================
 // CLOSE FORM
 // ======================================
 
-function closeForm() {
+window.closeForm = function() {
 
     document.getElementById("linkModal").style.display =
         "none";
 
-}
+};
 
 
 // ======================================
 // ADD OR UPDATE WEBSITE
 // ======================================
 
-function saveLink() {
+window.saveLink = async function() {
 
     const name = document.getElementById("websiteName")
         .value.trim();
@@ -99,9 +224,6 @@ function saveLink() {
     const category = document.getElementById("websiteCategory")
         .value;
 
-
-    // Check empty fields
-
     if (!name || !url) {
 
         alert("Please enter website name and URL.");
@@ -109,9 +231,6 @@ function saveLink() {
         return;
 
     }
-
-
-    // Validate URL
 
     let validURL;
 
@@ -136,9 +255,6 @@ function saveLink() {
 
     }
 
-
-    // Create website object
-
     const website = {
 
         name: name,
@@ -149,70 +265,83 @@ function saveLink() {
 
     };
 
+    try {
 
-    // Update existing link or add new link
+        if (editingId !== null) {
 
-    if (editingIndex !== null) {
+            await updateDoc(
+                doc(db, "websites", editingId),
+                website
+            );
 
-        websites[editingIndex] = website;
+        } else {
 
-    } else {
+            await addDoc(websitesCollection, {
 
-        websites.push(website);
+                ...website,
+
+                createdAt: Date.now()
+
+            });
+
+        }
+
+        closeForm();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to save link. Please check Firebase rules.");
 
     }
 
-
-    // Save and refresh
-
-    saveToStorage();
-
-    displayLinks();
-
-    closeForm();
-
-}
+};
 
 
 // ======================================
 // DELETE WEBSITE
 // ======================================
 
-function deleteLink(index) {
+window.deleteLink = async function(id) {
 
     const confirmation = confirm(
         "Are you sure you want to delete this website?"
     );
 
-    if (confirmation) {
+    if (!confirmation) return;
 
-        websites.splice(index, 1);
+    try {
 
-        saveToStorage();
+        await deleteDoc(doc(db, "websites", id));
 
-        displayLinks();
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Unable to delete link.");
 
     }
 
-}
+};
 
 
 // ======================================
 // EDIT WEBSITE
 // ======================================
 
-function editLink(index) {
+window.editLink = function(id) {
 
-    openForm(index);
+    openForm(id);
 
-}
+};
 
 
 // ======================================
 // DISPLAY WEBSITES
 // ======================================
 
-function displayLinks() {
+window.displayLinks = function() {
 
     const container = document.getElementById("linkContainer");
 
@@ -222,37 +351,23 @@ function displayLinks() {
 
     container.replaceChildren();
 
+    const filteredLinks = websites.filter(website => {
 
-    // Filter websites based on search and category
+        const matchesSearch =
+            website.name.toLowerCase().includes(search) ||
+            website.url.toLowerCase().includes(search);
 
-    const filteredLinks = websites
-        .map((website, index) => ({
-            ...website,
-            index
-        }))
-        .filter(website => {
+        const matchesCategory =
+            selectedCategory === "All" ||
+            website.category === selectedCategory;
 
-            const matchesSearch =
-                website.name.toLowerCase().includes(search) ||
-                website.url.toLowerCase().includes(search);
+        return matchesSearch && matchesCategory;
 
-            const matchesCategory =
-                selectedCategory === "All" ||
-                website.category === selectedCategory;
-
-            return matchesSearch && matchesCategory;
-
-        });
-
-
-    // Update total links count
+    });
 
     document.getElementById("linkCount").textContent =
         filteredLinks.length +
         (filteredLinks.length === 1 ? " Link" : " Links");
-
-
-    // Show empty message
 
     if (filteredLinks.length === 0) {
 
@@ -269,24 +384,15 @@ function displayLinks() {
 
     }
 
-
-    // Create website cards
-
     filteredLinks.forEach(website => {
 
         const card = document.createElement("div");
 
         card.className = "link-card";
 
-
-        // Website name
-
         const title = document.createElement("h3");
 
         title.textContent = website.name;
-
-
-        // Website URL
 
         const link = document.createElement("a");
 
@@ -298,24 +404,15 @@ function displayLinks() {
 
         link.rel = "noopener noreferrer";
 
-
-        // Category
-
         const category = document.createElement("span");
 
         category.className = "category";
 
         category.textContent = website.category;
 
-
-        // Action buttons
-
         const actions = document.createElement("div");
 
         actions.className = "card-actions";
-
-
-        // Edit button
 
         const editButton = document.createElement("button");
 
@@ -325,12 +422,9 @@ function displayLinks() {
 
         editButton.addEventListener("click", () => {
 
-            editLink(website.index);
+            editLink(website.id);
 
         });
-
-
-        // Delete button
 
         const deleteButton = document.createElement("button");
 
@@ -340,28 +434,19 @@ function displayLinks() {
 
         deleteButton.addEventListener("click", () => {
 
-            deleteLink(website.index);
+            deleteLink(website.id);
 
         });
 
-
-        // Add buttons to card
-
         actions.append(editButton, deleteButton);
 
-
-        // Add elements to card
-
         card.append(title, link, category, actions);
-
-
-        // Display card
 
         container.appendChild(card);
 
     });
 
-}
+};
 
 
 // ======================================
@@ -375,12 +460,9 @@ document.querySelectorAll(".filter").forEach(button => {
         document.querySelector(".filter.active")
             ?.classList.remove("active");
 
-
         button.classList.add("active");
 
-
         selectedCategory = button.dataset.category;
-
 
         displayLinks();
 
@@ -390,7 +472,7 @@ document.querySelectorAll(".filter").forEach(button => {
 
 
 // ======================================
-// CLOSE MODAL WHEN CLICKING OUTSIDE
+// CLOSE MODAL OUTSIDE CLICK
 // ======================================
 
 document.getElementById("linkModal")
